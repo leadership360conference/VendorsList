@@ -294,6 +294,9 @@
 
 <script>
 (function () {
+
+const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbz8t5sPrlnum0RiraE5gnbaaAP7wl_26ZWqhA65lx1vwU7hNo6btsxc2O3R3zqzNUZM/exec';
+
   const root = document.getElementById('l360-vendor-root');
   const form = root.querySelector('#l360-form');
   const errorEl = root.querySelector('#l360-error');
