@@ -175,6 +175,7 @@
   .l360-admin-row { padding: 10px 0; border-bottom: 1px solid var(--line); }
   .l360-admin-row b { color: var(--teal-deep); }
   .l360-admin-empty { color: var(--ink-soft); font-size: 13px; }
+  .l360-sheet-note { margin-top: 30px; font-size: 12px; color: var(--ink-soft); text-align: center; }
 </style>
 
 <div class="l360-shell">
@@ -182,8 +183,8 @@
     <span class="l360-eyebrow">Leadership 360° · Edition 6</span>
   </div>
   <div class="l360-header">
-    <h1>Showcase your business at L360</h1>
-    <p>We have a limited number of vendor spaces open to businesses and organisations ready to showcase their work at the Leadership 360 Conference. The audience is made up of leaders, decision-makers, entrepreneurs, young professionals and university students . Expect a highly engaged crowd. Tell us about yourself and your business below to reserve your spot.</p>
+    <h1>Showcase Your Business or Initiative at L360</h1>
+    <p>We have a limited number of vending spaces for businesses and organisations ready to showcase their work, products and services at the L360 Conference. The audience consists of leaders, decision-makers, business owners, young professionals and university students. Expect a highly diverse crowd. Tell us about yourself below and reserve your spot.</p>
     <span class="l360-dates">21–22 August 2026 · CITAM Woodley, Nairobi</span>
   </div>
 
@@ -191,11 +192,11 @@
 
   <form id="l360-form">
     <p class="l360-section-title">01 — Who you are</p>
-    <p class="l360-section-sub">The basics, so we know who's on the floor.</p>
+    <p class="l360-section-sub">About Yourself</p>
 
     <div class="l360-field">
       <label for="l360-biz-name">Business / Organisation name</label>
-      <input type="text" id="l360-biz-name" required placeholder="e.g. Amka Foods Ltd" />
+      <input type="text" id="l360-biz-name" required placeholder="e.g. Rembo Apparels Ltd, Light Organisation, BiTech Services Ltd etc" />
     </div>
 
     <div class="l360-row2">
@@ -220,7 +221,7 @@
       </div>
     </div>
 
-    <p class="l360-section-title" style="margin-top:30px;">02 — What you're bringing</p>
+    <p class="l360-section-title" style="margin-top:30px;">02 — What Will You Be Exhibiting?</p>
     <p class="l360-section-sub">Help us place you well and market you right.</p>
 
     <div class="l360-field">
@@ -253,7 +254,7 @@
           <div class="l360-pay-value">12351</div>
         </div>
       </div>
-      <p class="l360-pay-note">Registration cost is : Ksh. 1500 which caters for your vending space for two days. Use your business name as the M-Pesa reference where possible, so we can match your payment quickly.</p>
+      <p class="l360-pay-note"> Registration Cost is Ksh.1500 which caters for your vending space for the two days.Use your business name as the M-Pesa reference where possible, so we can match your payment quickly.</p>
     </div>
 
     <div class="l360-row2">
@@ -285,17 +286,14 @@
     <p>We've logged your details and payment reference. Our team will follow up by email or phone to confirm your stall location and setup time.</p>
   </div>
 
-  <button class="l360-admin-toggle" id="l360-admin-toggle">View submitted vendors (organiser view)</button>
-  <div class="l360-admin-panel" id="l360-admin-panel">
-    <div class="l360-admin-list" id="l360-admin-list"><p class="l360-admin-empty">Loading...</p></div>
-  </div>
+  <p class="l360-sheet-note">Submissions are logged straight to our vendor tracking sheet.</p>
 </div>
 </div>
 
 <script>
 (function () {
-
-const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbz8t5sPrlnum0RiraE5gnbaaAP7wl_26ZWqhA65lx1vwU7hNo6btsxc2O3R3zqzNUZM/exec';
+  // ⚠️ PASTE YOUR GOOGLE APPS SCRIPT WEB APP URL HERE (see setup notes below the form)
+  const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbz8t5sPrlnum0RiraE5gnbaaAP7wl_26ZWqhA65lx1vwU7hNo6btsxc2O3R3zqzNUZM/exec';
 
   const root = document.getElementById('l360-vendor-root');
   const form = root.querySelector('#l360-form');
@@ -304,10 +302,6 @@ const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbz8t5sPrlnum0RiraE5g
   const successEl = root.querySelector('#l360-success');
   const stallBadge = root.querySelector('#l360-stall-badge');
   const successName = root.querySelector('#l360-success-name');
-
-  const adminToggle = root.querySelector('#l360-admin-toggle');
-  const adminPanel = root.querySelector('#l360-admin-panel');
-  const adminList = root.querySelector('#l360-admin-list');
 
   function fieldVal(id) { return root.querySelector('#' + id).value.trim(); }
 
@@ -337,61 +331,32 @@ const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbz8t5sPrlnum0RiraE5g
       return;
     }
 
+    if (SCRIPT_URL.indexOf('PASTE_YOUR') === 0) {
+      errorEl.textContent = 'Form is not connected to a sheet yet — add the Apps Script URL in the code.';
+      errorEl.style.display = 'block';
+      return;
+    }
+
     submitBtn.disabled = true;
     submitBtn.textContent = 'Reserving...';
 
     try {
-      const id = 'v_' + Date.now() + '_' + Math.random().toString(36).slice(2, 8);
-      await window.storage.set('vendors:' + id, JSON.stringify(data), true);
+      await fetch(SCRIPT_URL, {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(data)
+      });
 
-      const listResult = await window.storage.list('vendors:', true);
-      const count = listResult && listResult.keys ? listResult.keys.length : 1;
-
-      stallBadge.textContent = 'STALL #' + String(count).padStart(2, '0');
+      stallBadge.textContent = 'RECEIVED';
       successName.textContent = data.businessName + ' is confirmed for L360 Edition 6.';
       form.style.display = 'none';
       successEl.style.display = 'block';
     } catch (err) {
-      errorEl.textContent = 'Something went wrong saving your submission — please try again.';
+      errorEl.textContent = 'Something went wrong sending your submission — please try again.';
       errorEl.style.display = 'block';
       submitBtn.disabled = false;
       submitBtn.textContent = 'Reserve my stall';
-    }
-  });
-
-  adminToggle.addEventListener('click', async function () {
-    const showing = adminPanel.style.display === 'block';
-    if (showing) {
-      adminPanel.style.display = 'none';
-      adminToggle.textContent = 'View submitted vendors (organiser view)';
-      return;
-    }
-    adminPanel.style.display = 'block';
-    adminToggle.textContent = 'Hide vendor list';
-    adminList.innerHTML = '<p class="l360-admin-empty">Loading...</p>';
-
-    try {
-      const listResult = await window.storage.list('vendors:', true);
-      const keys = listResult && listResult.keys ? listResult.keys : [];
-      if (!keys.length) {
-        adminList.innerHTML = '<p class="l360-admin-empty">No vendor submissions yet.</p>';
-        return;
-      }
-      const rows = [];
-      for (const k of keys) {
-        try {
-          const res = await window.storage.get(k, true);
-          const d = JSON.parse(res.value);
-          rows.push(
-            '<div class="l360-admin-row"><b>' + d.businessName + '</b> — ' + d.nature +
-            '<br>' + d.contactName + ' · ' + d.phone + ' · ' + d.email +
-            '<br>Paid KES ' + d.amount + ' · Ref: ' + d.mpesaCode + '</div>'
-          );
-        } catch (e) { /* skip malformed entry */ }
-      }
-      adminList.innerHTML = rows.join('') || '<p class="l360-admin-empty">No vendor submissions yet.</p>';
-    } catch (err) {
-      adminList.innerHTML = '<p class="l360-admin-empty">Could not load submissions.</p>';
     }
   });
 })();
