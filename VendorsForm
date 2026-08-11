@@ -1,0 +1,395 @@
+<div id="l360-vendor-root">
+<style>
+  #l360-vendor-root {
+    --teal-deep: #123B39;
+    --teal: #1B4B4A;
+    --orange: #E0752E;
+    --orange-dark: #B85A1E;
+    --sage: #94A98D;
+    --cream: #F6F1E6;
+    --cream-panel: #FFFDF7;
+    --ink: #1E2421;
+    --ink-soft: #55605A;
+    --line: #DDD5C2;
+
+    font-family: 'Inter', 'Helvetica Neue', Arial, sans-serif;
+    background: var(--cream);
+    color: var(--ink);
+    padding: 0;
+    margin: 0;
+    min-height: 100%;
+    box-sizing: border-box;
+  }
+  #l360-vendor-root *, #l360-vendor-root *::before, #l360-vendor-root *::after { box-sizing: border-box; }
+
+  .l360-shell { max-width: 720px; margin: 0 auto; padding: 36px 20px 60px; }
+
+  .l360-badge-row {
+    display: flex; align-items: center; gap: 10px; margin-bottom: 18px;
+  }
+  .l360-stall-number {
+    font-family: 'Georgia', serif;
+    font-weight: 700;
+    font-size: 13px;
+    letter-spacing: 0.08em;
+    color: var(--orange-dark);
+    background: #FBEBDD;
+    border: 1px solid #F0C9A0;
+    padding: 4px 10px;
+    border-radius: 3px;
+  }
+  .l360-eyebrow {
+    font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--sage); font-weight: 600;
+  }
+
+  .l360-header h1 {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-weight: 700;
+    font-size: clamp(28px, 5vw, 40px);
+    line-height: 1.08;
+    margin: 6px 0 10px;
+    color: var(--teal-deep);
+  }
+  .l360-header p {
+    color: var(--ink-soft);
+    font-size: 15.5px;
+    line-height: 1.55;
+    max-width: 56ch;
+    margin: 0 0 6px;
+  }
+  .l360-header .l360-dates {
+    display: inline-block;
+    margin-top: 10px;
+    font-size: 13px;
+    color: var(--teal);
+    font-weight: 600;
+    border-bottom: 2px solid var(--orange);
+    padding-bottom: 2px;
+  }
+
+  .l360-divider {
+    height: 1px;
+    background: repeating-linear-gradient(90deg, var(--line) 0 6px, transparent 6px 11px);
+    margin: 30px 0;
+  }
+
+  .l360-section-title {
+    font-family: Georgia, serif;
+    font-size: 13px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--orange-dark);
+    font-weight: 700;
+    margin: 0 0 4px;
+  }
+  .l360-section-sub { color: var(--ink-soft); font-size: 13.5px; margin: 0 0 18px; }
+
+  .l360-field { margin-bottom: 16px; }
+  .l360-field label {
+    display: block; font-size: 13.5px; font-weight: 600; color: var(--teal-deep);
+    margin-bottom: 6px;
+  }
+  .l360-field .l360-hint { font-weight: 400; color: var(--ink-soft); font-size: 12.5px; }
+  .l360-field input, .l360-field select, .l360-field textarea {
+    width: 100%;
+    background: var(--cream-panel);
+    border: 1.5px solid var(--line);
+    border-radius: 4px;
+    padding: 10px 12px;
+    font-size: 14.5px;
+    font-family: inherit;
+    color: var(--ink);
+    transition: border-color .15s ease, box-shadow .15s ease;
+  }
+  .l360-field input:focus, .l360-field select:focus, .l360-field textarea:focus {
+    outline: none;
+    border-color: var(--teal);
+    box-shadow: 0 0 0 3px rgba(27,75,74,0.12);
+  }
+  .l360-field textarea { resize: vertical; min-height: 78px; }
+  .l360-row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  @media (max-width: 560px) { .l360-row2 { grid-template-columns: 1fr; } }
+
+  .l360-pay-panel {
+    background: var(--teal-deep);
+    color: var(--cream);
+    border-radius: 6px;
+    padding: 20px 22px;
+    margin: 4px 0 22px;
+    position: relative;
+    overflow: hidden;
+  }
+  .l360-pay-panel::before {
+    content: "";
+    position: absolute; top: -30px; right: -30px;
+    width: 120px; height: 120px; border-radius: 50%;
+    background: rgba(224,117,46,0.18);
+  }
+  .l360-pay-panel h3 {
+    font-family: Georgia, serif; font-size: 15px; margin: 0 0 12px; letter-spacing: 0.02em;
+    position: relative;
+  }
+  .l360-pay-grid { display: flex; gap: 26px; flex-wrap: wrap; position: relative; }
+  .l360-pay-item .l360-pay-label { font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--sage); margin-bottom: 3px; }
+  .l360-pay-item .l360-pay-value { font-family: Georgia, serif; font-size: 22px; font-weight: 700; letter-spacing: 0.03em; }
+  .l360-pay-note { font-size: 12.5px; color: #C9D6C6; margin-top: 12px; position: relative; }
+
+  .l360-submit-btn {
+    background: var(--orange);
+    color: #fff;
+    border: none;
+    padding: 13px 26px;
+    font-size: 15px;
+    font-weight: 700;
+    border-radius: 4px;
+    cursor: pointer;
+    letter-spacing: 0.01em;
+    transition: background .15s ease, transform .1s ease;
+  }
+  .l360-submit-btn:hover { background: var(--orange-dark); }
+  .l360-submit-btn:active { transform: translateY(1px); }
+  .l360-submit-btn:disabled { opacity: 0.6; cursor: default; }
+
+  .l360-footer-row { display: flex; align-items: center; gap: 14px; margin-top: 6px; }
+  .l360-error { color: #B23A2E; font-size: 13px; margin-top: 8px; display: none; }
+
+  .l360-success {
+    display: none;
+    background: var(--cream-panel);
+    border: 1.5px solid var(--sage);
+    border-radius: 6px;
+    padding: 26px 24px;
+    text-align: left;
+  }
+  .l360-success .l360-stall-number { font-size: 15px; padding: 6px 14px; }
+  .l360-success h2 { font-family: Georgia, serif; color: var(--teal-deep); margin: 12px 0 8px; font-size: 22px; }
+  .l360-success p { color: var(--ink-soft); font-size: 14.5px; line-height: 1.55; margin: 0 0 4px; }
+
+  .l360-admin-toggle {
+    display: inline-block; margin-top: 34px; font-size: 12px; color: var(--ink-soft);
+    text-decoration: underline; cursor: pointer; background: none; border: none; padding: 0; font-family: inherit;
+  }
+  .l360-admin-panel { display: none; margin-top: 16px; border-top: 1px dashed var(--line); padding-top: 16px; }
+  .l360-admin-list { font-size: 13px; }
+  .l360-admin-row { padding: 10px 0; border-bottom: 1px solid var(--line); }
+  .l360-admin-row b { color: var(--teal-deep); }
+  .l360-admin-empty { color: var(--ink-soft); font-size: 13px; }
+</style>
+
+<div class="l360-shell">
+  <div class="l360-badge-row">
+    <span class="l360-eyebrow">Leadership 360° · Edition 6</span>
+  </div>
+  <div class="l360-header">
+    <h1>Showcase your business at L360</h1>
+    <p>We have a limited number of vendor spaces open to businesses and organisations ready to showcase their work at the Leadership 360 Conference. The audience is made up of leaders, decision-makers, entrepreneurs, young professionals and university students . Expect a highly engaged crowd. Tell us about yourself and your business below to reserve your spot.</p>
+    <span class="l360-dates">21–22 August 2026 · CITAM Woodley, Nairobi</span>
+  </div>
+
+  <div class="l360-divider"></div>
+
+  <form id="l360-form">
+    <p class="l360-section-title">01 — Who you are</p>
+    <p class="l360-section-sub">The basics, so we know who's on the floor.</p>
+
+    <div class="l360-field">
+      <label for="l360-biz-name">Business / Organisation name</label>
+      <input type="text" id="l360-biz-name" required placeholder="e.g. Amka Foods Ltd" />
+    </div>
+
+    <div class="l360-row2">
+      <div class="l360-field">
+        <label for="l360-contact-name">Contact person</label>
+        <input type="text" id="l360-contact-name" required placeholder="Full name" />
+      </div>
+      <div class="l360-field">
+        <label for="l360-phone">Phone number</label>
+        <input type="tel" id="l360-phone" required placeholder="07XX XXX XXX" />
+      </div>
+    </div>
+
+    <div class="l360-row2">
+      <div class="l360-field">
+        <label for="l360-email">Email address</label>
+        <input type="email" id="l360-email" required placeholder="you@business.co.ke" />
+      </div>
+      <div class="l360-field">
+        <label for="l360-web">Website / social handle <span class="l360-hint">(optional)</span></label>
+        <input type="text" id="l360-web" placeholder="@yourbrand or website" />
+      </div>
+    </div>
+
+    <p class="l360-section-title" style="margin-top:30px;">02 — What you're bringing</p>
+    <p class="l360-section-sub">Help us place you well and market you right.</p>
+
+    <div class="l360-field">
+      <label for="l360-nature">Nature of business / industry</label>
+      <input type="text" id="l360-nature" required placeholder="e.g. Fintech, Fashion & Apparel, NGO / Social Impact, F&B, Consulting..." />
+    </div>
+
+    <div class="l360-field">
+      <label for="l360-products">Products or services you'll showcase</label>
+      <textarea id="l360-products" required placeholder="What exactly will be on your table or stand — products, services, demos, offers?"></textarea>
+    </div>
+
+    <div class="l360-field">
+      <label for="l360-goal">What are you hoping to get out of L360? <span class="l360-hint">(optional)</span></label>
+      <textarea id="l360-goal" placeholder="e.g. leads, brand visibility, partnerships, sales on the day..."></textarea>
+    </div>
+
+    <p class="l360-section-title" style="margin-top:30px;">03 — Confirm your stall</p>
+    <p class="l360-section-sub">Vendor spots are secured on payment. Pay via M-Pesa Paybill, then drop your confirmation details below.</p>
+
+    <div class="l360-pay-panel">
+      <h3>Pay via M-Pesa Paybill</h3>
+      <div class="l360-pay-grid">
+        <div class="l360-pay-item">
+          <div class="l360-pay-label">Paybill No.</div>
+          <div class="l360-pay-value">820820</div>
+        </div>
+        <div class="l360-pay-item">
+          <div class="l360-pay-label">Account No.</div>
+          <div class="l360-pay-value">12351</div>
+        </div>
+      </div>
+      <p class="l360-pay-note">Registration cost is : Ksh. 1500 which caters for your vending space for two days. Use your business name as the M-Pesa reference where possible, so we can match your payment quickly.</p>
+    </div>
+
+    <div class="l360-row2">
+      <div class="l360-field">
+        <label for="l360-amount">Amount paid (KES)</label>
+        <input type="number" id="l360-amount" required min="0" placeholder="e.g. 5000" />
+      </div>
+      <div class="l360-field">
+        <label for="l360-mpesa-code">M-Pesa transaction code</label>
+        <input type="text" id="l360-mpesa-code" required placeholder="e.g. QCH7XXXXX" />
+      </div>
+    </div>
+
+    <div class="l360-field">
+      <label for="l360-notes">Anything else we should know? <span class="l360-hint">(optional)</span></label>
+      <textarea id="l360-notes" placeholder="Space or power needs, arrival time, questions..."></textarea>
+    </div>
+
+    <div class="l360-footer-row">
+      <button type="submit" class="l360-submit-btn" id="l360-submit-btn">Reserve my stall</button>
+    </div>
+    <p class="l360-error" id="l360-error">Please fill in all required fields before submitting.</p>
+  </form>
+
+  <div class="l360-success" id="l360-success">
+    <span class="l360-stall-number" id="l360-stall-badge">STALL —</span>
+    <h2>You're on the floor.</h2>
+    <p id="l360-success-name"></p>
+    <p>We've logged your details and payment reference. Our team will follow up by email or phone to confirm your stall location and setup time.</p>
+  </div>
+
+  <button class="l360-admin-toggle" id="l360-admin-toggle">View submitted vendors (organiser view)</button>
+  <div class="l360-admin-panel" id="l360-admin-panel">
+    <div class="l360-admin-list" id="l360-admin-list"><p class="l360-admin-empty">Loading...</p></div>
+  </div>
+</div>
+</div>
+
+<script>
+(function () {
+  const root = document.getElementById('l360-vendor-root');
+  const form = root.querySelector('#l360-form');
+  const errorEl = root.querySelector('#l360-error');
+  const submitBtn = root.querySelector('#l360-submit-btn');
+  const successEl = root.querySelector('#l360-success');
+  const stallBadge = root.querySelector('#l360-stall-badge');
+  const successName = root.querySelector('#l360-success-name');
+
+  const adminToggle = root.querySelector('#l360-admin-toggle');
+  const adminPanel = root.querySelector('#l360-admin-panel');
+  const adminList = root.querySelector('#l360-admin-list');
+
+  function fieldVal(id) { return root.querySelector('#' + id).value.trim(); }
+
+  form.addEventListener('submit', async function (e) {
+    e.preventDefault();
+    errorEl.style.display = 'none';
+
+    const data = {
+      businessName: fieldVal('l360-biz-name'),
+      contactName: fieldVal('l360-contact-name'),
+      phone: fieldVal('l360-phone'),
+      email: fieldVal('l360-email'),
+      website: fieldVal('l360-web'),
+      nature: fieldVal('l360-nature'),
+      products: fieldVal('l360-products'),
+      goal: fieldVal('l360-goal'),
+      amount: fieldVal('l360-amount'),
+      mpesaCode: fieldVal('l360-mpesa-code'),
+      notes: fieldVal('l360-notes'),
+      submittedAt: new Date().toISOString()
+    };
+
+    const required = ['businessName','contactName','phone','email','nature','products','amount','mpesaCode'];
+    const missing = required.some(k => !data[k]);
+    if (missing) {
+      errorEl.style.display = 'block';
+      return;
+    }
+
+    submitBtn.disabled = true;
+    submitBtn.textContent = 'Reserving...';
+
+    try {
+      const id = 'v_' + Date.now() + '_' + Math.random().toString(36).slice(2, 8);
+      await window.storage.set('vendors:' + id, JSON.stringify(data), true);
+
+      const listResult = await window.storage.list('vendors:', true);
+      const count = listResult && listResult.keys ? listResult.keys.length : 1;
+
+      stallBadge.textContent = 'STALL #' + String(count).padStart(2, '0');
+      successName.textContent = data.businessName + ' is confirmed for L360 Edition 6.';
+      form.style.display = 'none';
+      successEl.style.display = 'block';
+    } catch (err) {
+      errorEl.textContent = 'Something went wrong saving your submission — please try again.';
+      errorEl.style.display = 'block';
+      submitBtn.disabled = false;
+      submitBtn.textContent = 'Reserve my stall';
+    }
+  });
+
+  adminToggle.addEventListener('click', async function () {
+    const showing = adminPanel.style.display === 'block';
+    if (showing) {
+      adminPanel.style.display = 'none';
+      adminToggle.textContent = 'View submitted vendors (organiser view)';
+      return;
+    }
+    adminPanel.style.display = 'block';
+    adminToggle.textContent = 'Hide vendor list';
+    adminList.innerHTML = '<p class="l360-admin-empty">Loading...</p>';
+
+    try {
+      const listResult = await window.storage.list('vendors:', true);
+      const keys = listResult && listResult.keys ? listResult.keys : [];
+      if (!keys.length) {
+        adminList.innerHTML = '<p class="l360-admin-empty">No vendor submissions yet.</p>';
+        return;
+      }
+      const rows = [];
+      for (const k of keys) {
+        try {
+          const res = await window.storage.get(k, true);
+          const d = JSON.parse(res.value);
+          rows.push(
+            '<div class="l360-admin-row"><b>' + d.businessName + '</b> — ' + d.nature +
+            '<br>' + d.contactName + ' · ' + d.phone + ' · ' + d.email +
+            '<br>Paid KES ' + d.amount + ' · Ref: ' + d.mpesaCode + '</div>'
+          );
+        } catch (e) { /* skip malformed entry */ }
+      }
+      adminList.innerHTML = rows.join('') || '<p class="l360-admin-empty">No vendor submissions yet.</p>';
+    } catch (err) {
+      adminList.innerHTML = '<p class="l360-admin-empty">Could not load submissions.</p>';
+    }
+  });
+})();
+</script>
